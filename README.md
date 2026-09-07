@@ -1,5 +1,11 @@
 # dsh-suite
 
+[![CI](https://github.com/andrepontesmelo/dsh-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/andrepontesmelo/dsh-suite/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/package-json/v/andrepontesmelo/dsh-suite/main?label=version)](package.json)
+![local gate](https://img.shields.io/badge/local%20gate-9%20skills%20valid-brightgreen)
+
+![dsh-suite banner](docs/images/banner.png)
+
 **The DeepSeek Harness productivity suite**: self-authored plugins + agent skills for [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh), installable in one command.
 
 ## What's inside
@@ -11,13 +17,48 @@
 | dex / dex-plan | skills | Task hierarchies: epics, subtasks, verification via the dex CLI |
 | ponytail (+ audit, debt, gain, help, review) | skills | Lazy-senior-dev output style family: shortest working diff wins |
 
+![Bundle patch registers skill discovery](docs/images/bundle-patch-skill-wiring.png)
+
+> PLACEHOLDER screenshot — mock drafted from documented example values; swap for a real capture at review.
+
 ## Install
+
+Requires a DSH profile to install into.
 
 ```bash
 dsh plugin --profile <profile> add github:andrepontesmelo/dsh-suite
 ```
 
-That single command installs this package, pulls the plugin dependencies (currently `dsh-model-router`), and registers the bundle patch — which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
+That single command installs this package, pulls the plugin dependencies (currently `dsh-model-router` and `moving-target`), and registers the bundle patch — which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
+
+> [!WARNING]
+> Installing this bundle registers nine agent skills into the target profile, and
+> every plugin you list is real software your prompts will flow through. Routes
+> and provider credentials stay yours — this bundle ships neither — but audit a
+> bundle you did not write before installing it, and pin the install (tag)
+> rather than floating on a branch.
+
+Verify before installing:
+
+```bash
+npm test   # structural check: 9 skills present, valid names/frontmatter, bundle wiring intact — run this pre-install check first
+```
+
+That check confirms what the install pulls per the `files` list in
+`package.json` (`cordis.patch.yml`, `skills/`, `scripts/`, `README.md`,
+`LICENSE`) plus the plugin `dependencies`. A `github:` install resolves the
+default branch at install time — pin a tag for reproducibility.
+
+Useful commands once installed:
+
+```bash
+npm test                                    # re-run the structural gate any time
+dsh plugin --profile <profile> list         # confirm model-router, moving-target, skill-suite rows
+```
+
+![Install, then verify the bundle is live](docs/images/bundle-install-then-list.png)
+
+> PLACEHOLDER screenshot — mock drafted from documented example values; swap for a real capture at review.
 
 Plugin *configuration* (model-router routes, provider credentials) stays yours: add route rows to your profile's `cordis.patch.yml`.
 
@@ -27,6 +68,18 @@ Standalone siblings that don't ride in this bundle:
 
 - [`archloop`](https://github.com/andrepontesmelo/archloop) — overnight architecture-improvement loop driver
 - [`hkrc`](https://github.com/andrepontesmelo/hkrc) — Hermes Kanban blocker recovery controller
+
+## Docs
+
+Start at the [docs index](docs/index.md):
+
+- [Architecture](docs/architecture.md) — bundle wiring, patch rows, skill discovery.
+- [Development](docs/development.md) — layout, the local gate, how to add a skill.
+
+## Contributing
+
+PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the local gate.
+Security issues: [SECURITY.md](SECURITY.md) (do not open a public issue).
 
 ## Validate
 
