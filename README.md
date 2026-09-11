@@ -58,8 +58,10 @@ npm test   # structural check: 9 skills present, valid names/frontmatter, bundle
 
 That check confirms what the install pulls per the `files` list in
 `package.json` (`cordis.patch.yml`, `skills/`, `scripts/`, `README.md`,
-`LICENSE`) plus the plugin `dependencies`. A `github:` install resolves the
-default branch at install time — pin a tag for reproducibility.
+`LICENSE`) plus the plugin `dependencies`. Both dependencies are pinned to
+exact commits, so what an install pulls cannot drift between installs — pin
+your install of this bundle the same way (tag) rather than floating on a
+branch.
 
 Useful commands once installed:
 

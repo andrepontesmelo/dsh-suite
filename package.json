@@ -21,7 +21,7 @@
     }
   },
   "dependencies": {
-    "deep-horizon": "github:andrepontesmelo/deep-horizon",
-    "dsh-model-router": "github:andrepontesmelo/dsh-model-router"
+    "deep-horizon": "github:andrepontesmelo/deep-horizon#532fb0e37e95cc502fe5ba797efb1b2d072fde71",
+    "dsh-model-router": "github:andrepontesmelo/dsh-model-router#750a98d7b048987afe0e5f8eef357fd476392a1b"
   }
 }
