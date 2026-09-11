@@ -1,6 +1,6 @@
 {
-  "name": "dsh-suite",
-  "version": "0.1.0",
+  "name": "@andrepontesmelo/dsh-suite",
+  "version": "0.1.1",
   "description": "The DSH productivity suite: plugins + agent skills for the DeepSeek Harness, installable in one command.",
   "license": "MIT",
   "type": "module",
@@ -22,6 +22,6 @@
   },
   "dependencies": {
     "deep-horizon": "github:andrepontesmelo/deep-horizon#v0.2.0",
-    "dsh-model-router": "github:andrepontesmelo/dsh-model-router#v0.2.0"
+    "@andrepontesmelo/dsh-model-router": "github:andrepontesmelo/dsh-model-router#v0.2.1"
   }
 }

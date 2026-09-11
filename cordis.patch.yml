@@ -5,7 +5,7 @@
 - insert:
     # virtual model ids -> routed candidates (add your own routes in your profile)
     - id: model-router
-      name: 'dsh-model-router'
+      name: '@andrepontesmelo/dsh-model-router'
     # cold-start project context injected into every new session
     - id: deep-horizon
       name: deep-horizon/dsh

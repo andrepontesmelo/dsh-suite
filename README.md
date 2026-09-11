@@ -23,7 +23,7 @@
 ```mermaid
 flowchart TD
     install["dsh plugin --profile myprofile add github:andrepontesmelo/dsh-suite"] --> pkg["package installed: cordis.patch.yml, skills/, scripts/"]
-    pkg --> deps["plugin dependencies pulled: dsh-model-router + deep-horizon"]
+    pkg --> deps["plugin dependencies pulled: @andrepontesmelo/dsh-model-router + deep-horizon"]
     deps --> patch["bundle patch inserts three rows into the profile"]
     patch --> r1["model-router row: virtual model ids"]
     patch --> r2["deep-horizon row: cold-start project context"]
@@ -41,7 +41,7 @@ Requires a DSH profile to install into.
 dsh plugin --profile <profile> add github:andrepontesmelo/dsh-suite
 ```
 
-That single command installs this package, pulls the plugin dependencies (currently `dsh-model-router` and `deep-horizon`), and registers the bundle patch — which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
+That single command installs this package, pulls the plugin dependencies (currently `@andrepontesmelo/dsh-model-router` and `deep-horizon`), and registers the bundle patch — which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
 
 > [!WARNING]
 > Installing this bundle registers nine agent skills into the target profile, and
@@ -59,7 +59,7 @@ npm test   # structural check: 9 skills present, valid names/frontmatter, bundle
 That check confirms what the install pulls per the `files` list in
 `package.json` (`cordis.patch.yml`, `skills/`, `scripts/`, `README.md`,
 `LICENSE`) plus the plugin `dependencies`. Both dependencies are pinned to
-release tags (`deep-horizon#v0.2.0`, `dsh-model-router#v0.2.0`), so what an
+release tags (`deep-horizon#v0.2.0`, `@andrepontesmelo/dsh-model-router#v0.2.1`), so what an
 install pulls cannot drift between installs — pin your install of this
 bundle the same way (tag) rather than floating on a branch.
 
