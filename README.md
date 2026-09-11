@@ -18,9 +18,20 @@
 | dex / dex-plan | skills | Task hierarchies: epics, subtasks, verification via the dex CLI |
 | ponytail (+ audit, debt, gain, help, review) | skills | Lazy-senior-dev output style family: shortest working diff wins |
 
-![Bundle patch registers skill discovery](docs/images/bundle-patch-skill-wiring.png)
+**What the one install command does** — install, plugin registration, skills wired:
 
-> PLACEHOLDER screenshot — mock drafted from documented example values; swap for a real capture at review.
+```mermaid
+flowchart TD
+    install["dsh plugin --profile myprofile add github:andrepontesmelo/dsh-suite"] --> pkg["package installed: cordis.patch.yml, skills/, scripts/"]
+    pkg --> deps["plugin dependencies pulled: dsh-model-router + deep-horizon"]
+    deps --> patch["bundle patch inserts three rows into the profile"]
+    patch --> r1["model-router row: virtual model ids"]
+    patch --> r2["deep-horizon row: cold-start project context"]
+    patch --> r3["skill-suite row: dsh-skill-filesystem, customSkillDirs pointing at skills/"]
+    r1 --> live["restart the harness: plugins live, 9 skills wired"]
+    r2 --> live
+    r3 --> live
+```
 
 ## Install
 
@@ -57,9 +68,22 @@ npm test                                    # re-run the structural gate any tim
 dsh plugin --profile <profile> list         # confirm model-router, deep-horizon, skill-suite rows
 ```
 
-![Install, then verify the bundle is live](docs/images/bundle-install-then-list.png)
+**What the bundle patch inserts into your profile's composed config**:
 
-> PLACEHOLDER screenshot — mock drafted from documented example values; swap for a real capture at review.
+```mermaid
+flowchart LR
+    subgraph bundle["dsh-suite cordis.patch.yml (ships in the bundle)"]
+        rows["insert rows:<br/>model-router<br/>deep-horizon<br/>skill-suite"]
+    end
+    subgraph profile["your profile config"]
+        p1["model-router: virtual model ids<br/>(your routes live here, never in the bundle)"]
+        p2["deep-horizon: cold-start project context"]
+        p3["skill-suite: dsh-skill-filesystem with<br/>customSkillDirs pointing at the<br/>bundle's skills/ directory"]
+    end
+    rows --> p1
+    rows --> p2
+    rows --> p3
+```
 
 Plugin *configuration* (model-router routes, provider credentials) stays yours: add route rows to your profile's `cordis.patch.yml`.
 
