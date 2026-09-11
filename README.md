@@ -13,6 +13,7 @@
 | Piece | Type | What it does |
 |---|---|---|
 | [`dsh-model-router`](https://github.com/andrepontesmelo/dsh-model-router) | plugin | Virtual model ids routed over real provider/model candidates — priority failover, round-robin rotation, sleep windows |
+| [`deep-horizon`](https://github.com/andrepontesmelo/deep-horizon) | plugin | Injects the project's horizon (open gaps + about line) into every new session — cold-start project context shared across harnesses |
 | strong-orchestrator | skill | Sequential implement → review-loop orchestration with a persistent implementer |
 | dex / dex-plan | skills | Task hierarchies: epics, subtasks, verification via the dex CLI |
 | ponytail (+ audit, debt, gain, help, review) | skills | Lazy-senior-dev output style family: shortest working diff wins |
@@ -29,7 +30,7 @@ Requires a DSH profile to install into.
 dsh plugin --profile <profile> add github:andrepontesmelo/dsh-suite
 ```
 
-That single command installs this package, pulls the plugin dependencies (currently `dsh-model-router` and `moving-target`), and registers the bundle patch — which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
+That single command installs this package, pulls the plugin dependencies (currently `dsh-model-router` and `deep-horizon`), and registers the bundle patch — which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
 
 > [!WARNING]
 > Installing this bundle registers nine agent skills into the target profile, and
@@ -53,7 +54,7 @@ Useful commands once installed:
 
 ```bash
 npm test                                    # re-run the structural gate any time
-dsh plugin --profile <profile> list         # confirm model-router, moving-target, skill-suite rows
+dsh plugin --profile <profile> list         # confirm model-router, deep-horizon, skill-suite rows
 ```
 
 ![Install, then verify the bundle is live](docs/images/bundle-install-then-list.png)

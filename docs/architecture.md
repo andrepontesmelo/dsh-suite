@@ -14,14 +14,14 @@ skill discovery at the nine skills shipped inside this package.
  │ dsh-suite package    │  files: cordis.patch.yml, skills/,
  │  dependencies        │         scripts/, README.md, LICENSE
  │   ├─ dsh-model-router│  pulled as plugin packages
- │   └─ moving-target   │
+ │   └─ deep-horizon    │
  └──────────┬───────────┘
             │ bundle patch (dsh.bundle.patch -> ./cordis.patch.yml)
             ▼
  ┌──────────────────────┐
  │ cordis.patch.yml     │  insert rows:
  │  ├─ model-router     │  virtual model ids (configure in YOUR profile)
- │  ├─ moving-target    │  cold-start project context
+ │  ├─ deep-horizon     │  cold-start project context
  │  └─ skill-suite      │  @deepseek-ai/dsh-skill-filesystem
  └──────────┬───────────┘  customSkillDirs -> skills/ of THIS package
             │
@@ -33,7 +33,7 @@ skill discovery at the nine skills shipped inside this package.
 ## Pieces
 
 - **`cordis.patch.yml` — the bundle patch.** Three insert rows. `model-router`
-  and `moving-target` activate the plugin dependencies (their configuration —
+  and `deep-horizon` activate the plugin dependencies (their configuration —
   routes, credentials — stays in your profile's own patch, never here).
   `skill-suite` registers `@deepseek-ai/dsh-skill-filesystem` with
   `customSkillDirs` pointed at this package's `skills/` directory via the

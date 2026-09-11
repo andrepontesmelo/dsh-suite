@@ -7,8 +7,8 @@
     - id: model-router
       name: 'dsh-model-router'
     # cold-start project context injected into every new session
-    - id: moving-target
-      name: moving-target
+    - id: deep-horizon
+      name: deep-horizon/dsh
     # register the nine bundled agent skills
     - id: skill-suite
       name: '@deepseek-ai/dsh-skill-filesystem'

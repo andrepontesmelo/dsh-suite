@@ -25,7 +25,7 @@ The DSH productivity suite: plugins + agent skills for
 
 **What does the single install command pull?**
 The package's `files` (`cordis.patch.yml`, `skills/`, `scripts/`, `README.md`,
-`LICENSE`) plus the `dependencies` (`dsh-model-router`, `moving-target`).
+`LICENSE`) plus the `dependencies` (`dsh-model-router`, `deep-horizon`).
 
 **Where do my routes and credentials live?**
 In your own profile's `cordis.patch.yml` — never in this bundle. This repo ships

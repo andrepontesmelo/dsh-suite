@@ -23,5 +23,5 @@ within 7 days and a fix or a documented mitigation for anything confirmed.
 - A bundled skill doing what its `SKILL.md` describes — audit unfamiliar skills
   before installing a bundle you did not write.
 - An install pulling the declared `dependencies` (`dsh-model-router`,
-  `moving-target`) — that is the bundle's stated purpose. Pin the install (tag)
+  `deep-horizon`) — that is the bundle's stated purpose. Pin the install (tag)
   rather than floating on a branch.
