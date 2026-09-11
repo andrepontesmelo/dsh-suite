@@ -30,7 +30,22 @@ for (const dir of readdirSync(new URL("../skills", import.meta.url))) {
 }
 for (const want of expected) if (!found.includes(want)) fail(`expected skill missing: ${want}`);
 
-console.log(found.length === expected.length
-  ? `OK: ${found.length}/${expected.length} skills valid, bundle wired`
-  : `skill count mismatch: ${found.length}/${expected.length}`);
+// Skill-count mentions in shipped docs must match expected.length (docs/development.md
+// "Conventions": the expected list is the source of truth).
+const WORD_NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+const countScans = [
+  ["README.md", readFileSync(new URL("../README.md", import.meta.url), "utf8")],
+  ["cordis.patch.yml", readFileSync(patchPath, "utf8")],
+];
+for (const [label, text] of countScans) {
+  for (const m of text.matchAll(/\b(\d+)(?:\s|%20)+skills?\b/g))
+    if (Number(m[1]) !== expected.length) fail(`${label}: says "${m[1]} skills" but expected list has ${expected.length}`);
+  const wordRe = new RegExp(`\\b(${Object.keys(WORD_NUMBERS).join("|")})\\b(?:\\s|%20)+(?:[\\w'-]+(?:\\s|%20)+){0,2}skills?\\b`, "gi");
+  for (const m of text.matchAll(wordRe))
+    if (WORD_NUMBERS[m[1].toLowerCase()] !== expected.length) fail(`${label}: says "${m[1]} ... skills" but expected list has ${expected.length}`);
+}
+
+console.log(found.length === expected.length && failures === 0
+  ? `OK: ${found.length}/${expected.length} skills valid, bundle wired, doc counts in sync`
+  : `skill count mismatch: ${found.length}/${expected.length}, ${failures} failure(s)`);
 if (found.length !== expected.length || failures > 0) process.exit(1);
