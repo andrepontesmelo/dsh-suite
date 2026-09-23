@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "revision": 17,
+  "gaps": [
+    {
+      "id": "install-works-as-documented",
+      "text": "Installing the suite works exactly as the README documents, with no undocumented manual pre-configuration.",
+      "added_at": "2026-09-23T21:07:07Z",
+      "provenance": {
+        "harness": "unknown",
+        "session_id": "unknown",
+        "tty": false,
+        "origin": "agent-proposed"
+      },
+      "details": "Evidence: README.md:21,41-44 promises a one-command install, but on pnpm 11.5.2 both github: deps hit [ERR_PNPM_EXOTIC_SUBDEP]; allowExoticSubdeps:true does not clear it, while pre-setting blockExoticSubdeps:false in the profile pnpm-workspace.yaml before install does — after which the full chain verifies end-to-end (research card t_82309d17, live e2e on dsh 0.1.5-rc.3). README.md:70 also misleads: 'dsh plugin --profile X list' shows only @andrepontesmelo/dsh-suite@0.1.1; the model-router/deep-horizon/skill-suite rows appear in 'dsh --profile X --dump-config'. Done: a fresh install following the README verbatim succeeds on current pnpm AND the documented verification command shows all patch rows (either document the pnpm precondition or move deps to the npm registry — operator decision)."
+    },
+    {
+      "id": "published-release-artifacts",
+      "text": "Release artifacts are actually published: npm packages and GitHub Releases that match the repo's install-trust claims.",
+      "added_at": "2026-09-23T21:07:07Z",
+      "provenance": {
+        "harness": "unknown",
+        "session_id": "unknown",
+        "tty": false,
+        "origin": "agent-proposed"
+      },
+      "details": "Evidence: commit 8ecd132 is titled 'release(npm)' but npm 404s both @andrepontesmelo/dsh-suite and @andrepontesmelo/dsh-model-router; real installs ride github: pins (package.json:24-25) (t_82309d17, t_fd4cb3cf). GitHub releases API is empty although the README install-trust block tells users to pin the tag (tags incl. v0.1.1 exist). Drift: npm hosts deep-horizon@0.4.0 by the same maintainer while the bundle pins git tag v0.2.0. Done: 'npm view @andrepontesmelo/dsh-suite' returns the current version, the releases API lists a Release for the latest tag, and every dependency pin is deliberate and documented."
+    },
+    {
+      "id": "live-session-validation",
+      "text": "The strong-orchestrator skill's Review/Iterate mechanics are proven in a live DSH session, not just on paper.",
+      "added_at": "2026-09-23T21:07:07Z",
+      "provenance": {
+        "harness": "unknown",
+        "session_id": "unknown",
+        "tty": false,
+        "origin": "agent-proposed"
+      },
+      "details": "Evidence: commit 60f0a28's message says explicitly the Review/Iterate mechanics were never validated in a live DSH session (t_fd4cb3cf). Done: at least one real DSH session runs the strong-orchestrator Review/Iterate loop end-to-end on actual work and the findings are folded back into the skill's docs."
+    },
+    {
+      "id": "agents-md",
+      "text": "The repo carries an AGENTS.md that tells coding agents how to work here, with operator sign-off on its content.",
+      "added_at": "2026-09-23T21:07:07Z",
+      "provenance": {
+        "harness": "unknown",
+        "session_id": "unknown",
+        "tty": false,
+        "origin": "agent-proposed"
+      },
+      "details": "Evidence: AGENTS.md was explicitly left out of the quality-bar push (ad3af97, dimension 4 'left for operator') and is still an open decision in two Obsidian docs (Quality-bar push map ~line 94; Local repos inventory ~line 69) (t_fd4cb3cf). Done: AGENTS.md exists at repo root, docs/development.md points to it, and Andre has approved its content (his call — operator follow-up, not agent-guessed)."
+    }
+  ],
+  "closed_ids": [
+    "reproducible-install",
+    "readme-real-screenshots",
+    "doc-count-enforcement",
+    "moving-target-undocumented"
+  ],
+  "about": "One-command install of Andre's DeepSeek dsh toolkit: 9 curated skills (dex, dex-plan, ponytail, strong-orchestrator) wired with the dsh-model-router and deep-horizon plugins."
+}
