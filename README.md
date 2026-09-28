@@ -1,12 +1,8 @@
 # dsh-suite
 
 [![CI](https://github.com/andrepontesmelo/dsh-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/andrepontesmelo/dsh-suite/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/github/package-json/v/andrepontesmelo/dsh-suite/main?label=version)](package.json)
-![local gate](https://img.shields.io/badge/local%20gate-9%20skills%20valid-brightgreen)
 
-![dsh-suite banner](docs/images/banner.png)
-
-**The DeepSeek Harness productivity suite**: self-authored plugins + agent skills for [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh), installable in one command.
+Plugins and agent skills for [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh), installable in one command. After a restart of the harness, the profile has virtual model ids with automatic failover, cold-start project context in every new session, and nine agent skills wired in — routes and credentials stay yours.
 
 ## What's inside
 
@@ -18,101 +14,34 @@
 | dex / dex-plan | skills | Task hierarchies: epics, subtasks, verification via the dex CLI |
 | ponytail (+ audit, debt, gain, help, review) | skills | Lazy-senior-dev output style family: shortest working diff wins |
 
-**What the one install command does** — install, plugin registration, skills wired:
-
-```mermaid
-flowchart TD
-    install["dsh plugin --profile myprofile add github:andrepontesmelo/dsh-suite"] --> pkg["package installed: cordis.patch.yml, skills/, scripts/"]
-    pkg --> deps["plugin dependencies pulled: @andrepontesmelo/dsh-model-router + deep-horizon"]
-    deps --> patch["bundle patch inserts three rows into the profile"]
-    patch --> r1["model-router row: virtual model ids"]
-    patch --> r2["deep-horizon row: cold-start project context"]
-    patch --> r3["skill-suite row: dsh-skill-filesystem, customSkillDirs pointing at skills/"]
-    r1 --> live["restart the harness: plugins live, 9 skills wired"]
-    r2 --> live
-    r3 --> live
-```
+Standalone siblings that don't ride in this bundle: [archloop](https://github.com/andrepontesmelo/archloop) (overnight architecture-improvement loop driver) and [hkrc](https://github.com/andrepontesmelo/hkrc) (Hermes Kanban blocker recovery controller).
 
 ## Install
 
-Requires a DSH profile to install into.
+Requires a DSH profile to install into:
 
 ```bash
 dsh plugin --profile <profile> add github:andrepontesmelo/dsh-suite
 ```
 
-That single command installs this package, pulls the plugin dependencies (currently `@andrepontesmelo/dsh-model-router` and `deep-horizon`), and registers the bundle patch — which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
+That command installs this package, pulls the plugin dependencies (`@andrepontesmelo/dsh-model-router` and `deep-horizon`), and registers the bundle patch, which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
 
-> [!WARNING]
-> Installing this bundle registers nine agent skills into the target profile, and
-> every plugin you list is real software your prompts will flow through. Routes
-> and provider credentials stay yours — this bundle ships neither — but audit a
-> bundle you did not write before installing it, and pin the install (tag)
-> rather than floating on a branch.
+Both dependencies are pinned to release tags (`deep-horizon#v0.2.0`, `@andrepontesmelo/dsh-model-router#v0.2.1`), so what an install pulls cannot drift between installs — pin your install the same way (tag) rather than floating on a branch. This bundle registers nine agent skills into the target profile; audit a bundle you did not write before installing it.
 
-Verify before installing:
+It's working if, after a restart:
 
 ```bash
-npm test   # structural check: 9 skills present, valid names/frontmatter, bundle wiring intact — run this pre-install check first
+dsh plugin --profile <profile> list
+# shows model-router, deep-horizon, and skill-suite rows
 ```
 
-That check confirms what the install pulls per the `files` list in
-`package.json` (`cordis.patch.yml`, `skills/`, `scripts/`, `README.md`,
-`LICENSE`) plus the plugin `dependencies`. Both dependencies are pinned to
-release tags (`deep-horizon#v0.2.0`, `@andrepontesmelo/dsh-model-router#v0.2.1`), so what an
-install pulls cannot drift between installs — pin your install of this
-bundle the same way (tag) rather than floating on a branch.
-
-Useful commands once installed:
+## Develop
 
 ```bash
-npm test                                    # re-run the structural gate any time
-dsh plugin --profile <profile> list         # confirm model-router, deep-horizon, skill-suite rows
+npm test   # structural gate: 9 skills present, valid names/frontmatter, bundle wiring intact
 ```
 
-**What the bundle patch inserts into your profile's composed config**:
-
-```mermaid
-flowchart LR
-    subgraph bundle["dsh-suite cordis.patch.yml (ships in the bundle)"]
-        rows["insert rows:<br/>model-router<br/>deep-horizon<br/>skill-suite"]
-    end
-    subgraph profile["your profile config"]
-        p1["model-router: virtual model ids<br/>(your routes live here, never in the bundle)"]
-        p2["deep-horizon: cold-start project context"]
-        p3["skill-suite: dsh-skill-filesystem with<br/>customSkillDirs pointing at the<br/>bundle's skills/ directory"]
-    end
-    rows --> p1
-    rows --> p2
-    rows --> p3
-```
-
-Plugin *configuration* (model-router routes, provider credentials) stays yours: add route rows to your profile's `cordis.patch.yml`.
-
-## Companion pieces
-
-Standalone siblings that don't ride in this bundle:
-
-- [`archloop`](https://github.com/andrepontesmelo/archloop) — overnight architecture-improvement loop driver
-- [`hkrc`](https://github.com/andrepontesmelo/hkrc) — Hermes Kanban blocker recovery controller
-
-## Docs
-
-Start at the [docs index](docs/index.md):
-
-- [Architecture](docs/architecture.md) — bundle wiring, patch rows, skill discovery.
-- [Development](docs/development.md) — layout, the local gate, how to add a skill.
-
-## Contributing
-
-PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the local gate.
-Security issues: [SECURITY.md](SECURITY.md) (do not open a public issue).
-
-## Validate
-
-```bash
-npm test   # structural check: 9 skills present, valid names/frontmatter, bundle wiring intact
-```
+Docs: [docs index](docs/index.md) — [architecture](docs/architecture.md), [development](docs/development.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md); security: [SECURITY.md](SECURITY.md).
 
 ## License
 
