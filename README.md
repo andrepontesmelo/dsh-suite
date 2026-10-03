@@ -18,7 +18,7 @@ Standalone siblings that don't ride in this bundle: [archloop](https://github.co
 
 ## Install
 
-Requires a DSH profile to install into:
+Requires a DSH profile to install into. On pnpm 11.5.2, first set `blockExoticSubdeps: false` in the profile's `pnpm-workspace.yaml` — both dependencies install from `github:` refs and fail with `[ERR_PNPM_EXOTIC_SUBDEP]` without it; `allowExoticSubdeps: true` does not clear the error:
 
 ```bash
 dsh plugin --profile <profile> add github:andrepontesmelo/dsh-suite
@@ -31,9 +31,11 @@ Both dependencies are pinned to release tags (`deep-horizon#v0.2.0`, `@andrepont
 It's working if, after a restart:
 
 ```bash
-dsh plugin --profile <profile> list
-# shows model-router, deep-horizon, and skill-suite rows
+dsh --profile <profile> --dump-config
+# shows the model-router, deep-horizon, and skill-suite patch rows
 ```
+
+(`dsh plugin --profile <profile> list` shows only the dsh-suite row — the patch rows live in `--dump-config` output.)
 
 ## Develop
 
