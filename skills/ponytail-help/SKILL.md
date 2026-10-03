@@ -21,4 +21,4 @@ description: >
 - `ponytail-gain` — published impact scoreboard.
 - `ponytail-help` — this reference.
 
-Say "stop ponytail" or "normal mode" to deactivate. `/ponytail off` also works.
+Say "stop ponytail" or "normal mode" to deactivate.

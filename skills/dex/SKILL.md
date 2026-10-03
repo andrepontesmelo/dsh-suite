@@ -184,3 +184,4 @@ Check `dex show <id>` for GitHub issue info before committing. The "(via parent)
 - [examples.md](examples.md) - Good/bad context and result examples
 - [verification.md](verification.md) - Verification checklist and process
 - [hierarchies.md](hierarchies.md) - Epic/task/subtask organization
+- [epic-examples.md](epic-examples.md) - Real examples of well-structured epics

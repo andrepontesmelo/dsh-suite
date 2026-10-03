@@ -287,10 +287,10 @@ Run `dex show <task-id>` to see the full task structure including any automatica
 
 ### Step 1: Create Main Task
 
-Execute the `dex plan` command with the provided markdown file:
+Create the parent task with `dex create`, passing the document title as the task name and the full markdown content as the description:
 
 ```bash
-dex plan <markdown-file> [options]
+dex create "<title-from-first-heading>" --description "<full-markdown-content>" [options]
 ```
 
 This creates the parent task and returns its ID. Capture this ID for subsequent steps.
