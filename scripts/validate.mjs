@@ -17,7 +17,7 @@ else {
   if (!patch.includes("skills/'") && !patch.includes('skills/"')) fail("patch does not point at skills/ directory");
 }
 
-const expected = ["dex", "dex-plan", "ponytail", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help", "ponytail-review", "strong-orchestrator"];
+const expected = ["dex", "dex-plan", "ponytail", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help", "ponytail-review"];
 const found = [];
 for (const dir of readdirSync(new URL("../skills", import.meta.url))) {
   const fm = (() => { try { return readFileSync(new URL(`../skills/${dir}/SKILL.md`, import.meta.url), "utf8").slice(0, 600); } catch { return ""; } })();

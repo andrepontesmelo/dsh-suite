@@ -9,7 +9,7 @@
     # cold-start project context injected into every new session
     - id: deep-horizon
       name: deep-horizon/dsh
-    # register the nine bundled agent skills
+    # register the eight bundled agent skills
     - id: skill-suite
       name: '@deepseek-ai/dsh-skill-filesystem'
       config:

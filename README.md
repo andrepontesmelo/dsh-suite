@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/andrepontesmelo/dsh-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/andrepontesmelo/dsh-suite/actions/workflows/ci.yml)
 
-Plugins and agent skills for [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh), installable in one command. After a restart of the harness, the profile has virtual model ids with automatic failover, cold-start project context in every new session, and nine agent skills wired in — routes and credentials stay yours.
+Plugins and agent skills for [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh), installable in one command. After a restart of the harness, the profile has virtual model ids with automatic failover, cold-start project context in every new session, and eight agent skills wired in — routes and credentials stay yours.
 
 ## What's inside
 
@@ -10,7 +10,6 @@ Plugins and agent skills for [DSH](https://www.npmjs.com/package/@deepseek-ai/ds
 |---|---|---|
 | [`dsh-model-router`](https://github.com/andrepontesmelo/dsh-model-router) | plugin | Virtual model ids routed over real provider/model candidates — priority failover, round-robin rotation, sleep windows |
 | [`deep-horizon`](https://github.com/andrepontesmelo/deep-horizon) | plugin | Injects the project's horizon (open gaps + about line) into every new session — cold-start project context shared across harnesses |
-| strong-orchestrator | skill | Sequential implement → review-loop orchestration with a persistent implementer |
 | dex / dex-plan | skills | Task hierarchies: epics, subtasks, verification via the dex CLI |
 | ponytail (+ audit, debt, gain, help, review) | skills | Lazy-senior-dev output style family: shortest working diff wins |
 
@@ -24,9 +23,9 @@ Requires a DSH profile to install into. On pnpm 11.5.2, first set `blockExoticSu
 dsh plugin --profile <profile> add github:andrepontesmelo/dsh-suite
 ```
 
-That command installs this package, pulls the plugin dependencies (`@andrepontesmelo/dsh-model-router` and `deep-horizon`), and registers the bundle patch, which points DSH skill discovery at the nine bundled skills. Restart the harness and every suite piece is live in that profile.
+That command installs this package, pulls the plugin dependencies (`@andrepontesmelo/dsh-model-router` and `deep-horizon`), and registers the bundle patch, which points DSH skill discovery at the eight bundled skills. Restart the harness and every suite piece is live in that profile.
 
-Both dependencies are pinned to release tags (`deep-horizon#v0.2.0`, `@andrepontesmelo/dsh-model-router#v0.2.1`), so what an install pulls cannot drift between installs — pin your install the same way (tag) rather than floating on a branch. This bundle registers nine agent skills into the target profile; audit a bundle you did not write before installing it.
+Both dependencies are pinned to release tags (`deep-horizon#v0.2.0`, `@andrepontesmelo/dsh-model-router#v0.2.1`), so what an install pulls cannot drift between installs — pin your install the same way (tag) rather than floating on a branch. This bundle registers eight agent skills into the target profile; audit a bundle you did not write before installing it.
 
 It's working if, after a restart:
 
@@ -40,7 +39,7 @@ dsh --profile <profile> --dump-config
 ## Develop
 
 ```bash
-npm test   # structural gate: 9 skills present, valid names/frontmatter, bundle wiring intact
+npm test   # structural gate: 8 skills present, valid names/frontmatter, bundle wiring intact
 ```
 
 Docs: [docs index](docs/index.md) — [architecture](docs/architecture.md), [development](docs/development.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md); security: [SECURITY.md](SECURITY.md).

@@ -2,7 +2,7 @@
 
 How dsh-suite wires into [DSH](https://www.npmjs.com/package/@deepseek-ai/dsh):
 one install command delivers plugin packages plus a bundle patch that points
-skill discovery at the nine skills shipped inside this package.
+skill discovery at the eight skills shipped inside this package.
 
 ## One diagram
 
@@ -26,8 +26,8 @@ skill discovery at the nine skills shipped inside this package.
  └──────────┬───────────┘  customSkillDirs -> skills/ of THIS package
             │
             ▼
- agents see 9 skills: dex, dex-plan, ponytail (+ audit, debt,
-             gain, help, review), strong-orchestrator
+ agents see 8 skills: dex, dex-plan, ponytail (+ audit, debt,
+             gain, help, review)
 ```
 
 ## Pieces
@@ -39,17 +39,16 @@ skill discovery at the nine skills shipped inside this package.
   `customSkillDirs` pointed at this package's `skills/` directory via the
   self-referential `fileURLToPath(new URL('skills/', baseUrl))` pattern from
   the shipped cordis preset.
-- **`skills/` — the nine bundled skills.** Two coordinators (`dex`,
-  `dex-plan`: task hierarchies via the dex CLI), one output-style family
+- **`skills/` — the eight bundled skills.** Two coordinators (`dex`,
+  `dex-plan`: task hierarchies via the dex CLI) and one output-style family
   (`ponytail` plus `ponytail-audit`, `ponytail-debt`, `ponytail-gain`,
-  `ponytail-help`, `ponytail-review`: laziest working solution wins), one
-  orchestrator (`strong-orchestrator`: sequential implement → review loop with
-  a persistent implementer). Each ships a `SKILL.md` with `name:` matching its
-  folder and a `description:` trigger line.
+  `ponytail-help`, `ponytail-review`: laziest working solution wins). Each
+  ships a `SKILL.md` with `name:` matching its folder and a `description:`
+  trigger line.
 - **`scripts/validate.mjs` — the structural gate.** Verifies the
   `dsh.bundle.patch` pointer exists and inserts a skill-filesystem row aimed at
   `skills/`, then checks every skill folder for a matching `name:`,
-  a `description:`, and a valid skill-name shape. Expects exactly the nine
+  a `description:`, and a valid skill-name shape. Expects exactly the eight
   known skills — a missing or extra skill fails the gate.
 - **`package.json` — the wiring contract.** `dsh.bundle.patch` points at
   `./cordis.patch.yml`; `files` lists what the install pulls; `dependencies`
@@ -61,6 +60,6 @@ skill discovery at the nine skills shipped inside this package.
    installs this package and pulls the plugin dependencies.
 2. The bundle patch inserts the three rows into the profile's composed config.
 3. Restart the harness: the two plugins activate and skill discovery picks up
-   the nine skills from this package's `skills/` directory.
+   the eight skills from this package's `skills/` directory.
 4. Add your own route rows and credentials to your profile's `cordis.patch.yml`
    — that configuration is yours and never ships in this bundle.

@@ -4,9 +4,9 @@
 
 ```
 cordis.patch.yml   bundle patch: plugin rows + skill-suite discovery row
-skills/<name>/    nine bundled skills, each with SKILL.md (name: == folder)
+skills/<name>/    eight bundled skills, each with SKILL.md (name: == folder)
   dex, dex-plan, ponytail, ponytail-audit, ponytail-debt,
-  ponytail-gain, ponytail-help, ponytail-review, strong-orchestrator
+  ponytail-gain, ponytail-help, ponytail-review
 scripts/validate.mjs  structural check: bundle wiring + skill frontmatter
 package.json       dsh.bundle.patch pointer, files list, plugin dependencies
 docs/              index.md (start here) + architecture.md + development.md
@@ -17,7 +17,7 @@ docs/              index.md (start here) + architecture.md + development.md
 Everything must pass before a commit is considered done:
 
 ```bash
-npm test   # structural check: 9 skills present, valid names/frontmatter, bundle wiring intact
+npm test   # structural check: 8 skills present, valid names/frontmatter, bundle wiring intact
 ```
 
 The validator uses only `node:fs` — no install step, no dependencies. CI

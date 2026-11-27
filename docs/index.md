@@ -15,9 +15,9 @@ The DSH productivity suite: plugins + agent skills for
 
 - [cordis.patch.yml](../cordis.patch.yml) — the bundle patch: plugin rows plus
   the `skill-suite` row pointing discovery at this package's `skills/`.
-- [skills/](../skills/) — the nine bundled skills, each with its own `SKILL.md`:
+- [skills/](../skills/) — the eight bundled skills, each with its own `SKILL.md`:
   `dex`, `dex-plan`, `ponytail` (+ `ponytail-audit`, `ponytail-debt`,
-  `ponytail-gain`, `ponytail-help`, `ponytail-review`), `strong-orchestrator`.
+  `ponytail-gain`, `ponytail-help`, `ponytail-review`).
 - [scripts/validate.mjs](../scripts/validate.mjs) — the structural check behind
   `npm test`.
 
@@ -34,4 +34,4 @@ no route config and no credentials.
 **How do the skills become visible to agents?**
 The bundle patch inserts a `skill-suite` row (`@deepseek-ai/dsh-skill-filesystem`)
 whose `customSkillDirs` points at this package's `skills/` directory. Restart the
-harness after install and all nine skills are live in that profile.
+harness after install and all eight skills are live in that profile.
